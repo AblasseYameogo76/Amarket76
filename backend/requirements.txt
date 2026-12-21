@@ -1,0 +1,85 @@
+# ════════════════════════════════════════════
+# AES MARKET — Dépendances Python
+# ════════════════════════════════════════════
+
+# ── Django Core ───────────────────────────────
+Django==5.0.6
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.4.0
+django-environ==0.11.2
+django-extensions==3.2.3
+
+# ── Base de données ───────────────────────────
+psycopg2-binary==2.9.9
+dj-database-url==2.2.0
+
+# ── Cache & File Storage ──────────────────────
+redis==5.0.8
+django-redis==5.4.0
+hiredis==3.0.0
+
+# ── Celery (tâches asynchrones) ───────────────
+celery==5.4.0
+django-celery-beat==2.7.0
+django-celery-results==2.5.1
+flower==2.0.1  # monitoring Celery
+
+# ── Médias & Upload ───────────────────────────
+cloudinary==1.40.0
+django-cloudinary-storage==0.3.0
+Pillow==10.4.0
+
+# ── Authentification & Sécurité ──────────────
+djangorestframework-simplejwt==5.3.1
+django-allauth==64.0.0
+dj-rest-auth==6.0.0
+cryptography==43.0.0
+python-decouple==3.8
+
+# ── API & Serialisation ───────────────────────
+drf-spectacular==0.27.2     # OpenAPI / Swagger
+drf-nested-routers==0.93.4
+django-filter==24.3
+django-phonenumber-field==8.0.0
+phonenumbers==8.13.44
+
+# ── Géolocalisation ───────────────────────────
+geopy==2.4.1
+django-leaflet==0.29.1
+
+# ── Recherche ─────────────────────────────────
+django-haystack==3.3.0
+elasticsearch==8.15.0        # optionnel (full-text search)
+
+# ── WebSockets (messagerie temps réel) ───────
+channels==4.1.0
+channels-redis==4.2.0
+daphne==4.1.2
+
+# ── Email & Notifications ─────────────────────
+django-anymail==11.1
+firebase-admin==6.5.0        # push notifications
+
+# ── Utilitaires ───────────────────────────────
+Markdown==3.7
+python-slugify==8.0.4
+django-model-utils==5.0.0
+django-mptt==0.16.0          # catégories arborescentes
+shortuuid==1.0.13
+qrcode==8.0
+
+# ── Monitoring & Logging ─────────────────────
+sentry-sdk==2.14.0
+django-silk==5.3.2           # profiling (dev)
+
+# ── Tests ─────────────────────────────────────
+pytest==8.3.3
+pytest-django==4.9.0
+factory-boy==3.3.1
+faker==28.4.1
+coverage==7.6.1
+
+# ── Production ────────────────────────────────
+gunicorn==23.0.0
+whitenoise==6.7.0

@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Variables CSS globales ─────────────── */
+:root {
+  --color-primary: #FF6B35;
+  --color-secondary: #22C55E;
+  --color-accent: #F59E0B;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Sora', 'Inter', sans-serif;
+}
+
+/* ─── Base ───────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #1E293B;
+    background-color: #F8FAFC;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Scrollbar personnalisée */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+}
+
+/* ─── Composants réutilisables ───────────── */
+@layer components {
+  /* Bouton principal */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-primary-500 hover:bg-primary-600 active:bg-primary-700
+           text-white font-semibold rounded-xl px-6 py-3
+           transition-all duration-200 shadow-primary
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Bouton secondaire */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-primary-500 text-primary-500
+           hover:bg-primary-50 active:bg-primary-100
+           font-semibold rounded-xl px-6 py-3
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Bouton ghost */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-gray-600 hover:text-gray-900 hover:bg-gray-100
+           font-medium rounded-xl px-4 py-2
+           transition-all duration-200;
+  }
+
+  /* Carte annonce */
+  .listing-card {
+    @apply bg-white rounded-2xl overflow-hidden
+           shadow-card hover:shadow-card-hover
+           transition-all duration-200
+           border border-gray-100 hover:border-primary-100;
+  }
+
+  /* Input de formulaire */
+  .form-input {
+    @apply w-full rounded-xl border border-gray-200
+           px-4 py-3 text-sm text-gray-800
+           placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent
+           transition-all duration-200
+           disabled:bg-gray-50 disabled:text-gray-400;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1
+           text-xs font-semibold px-2 py-0.5 rounded-full;
+  }
+
+  .badge-primary  { @apply badge bg-primary-100 text-primary-700; }
+  .badge-success  { @apply badge bg-green-100 text-green-700; }
+  .badge-warning  { @apply badge bg-yellow-100 text-yellow-700; }
+  .badge-error    { @apply badge bg-red-100 text-red-700; }
+  .badge-premium  { @apply badge bg-amber-100 text-amber-700; }
+
+  /* Container de page */
+  .page-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 py-6;
+  }
+
+  /* Titre de section */
+  .section-title {
+    @apply text-2xl font-display font-bold text-gray-900 mb-6;
+  }
+
+  /* Spinner de chargement */
+  .spinner {
+    @apply w-5 h-5 border-2 border-current border-t-transparent
+           rounded-full animate-spin;
+  }
+}
+
+/* ─── Utilitaires ────────────────────────── */
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Animation d'entrée */
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out forwards;
+  }
+
+  /* Effet shimmer pour les skeletons */
+  .skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+}

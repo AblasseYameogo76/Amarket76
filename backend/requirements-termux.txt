@@ -1,0 +1,15 @@
+Django>=5.0,<5.2
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+django-environ
+django-filter
+jsonschema==4.17.3
+drf-spectacular
+django-mptt
+django-phonenumber-field
+phonenumbers
+shortuuid
+whitenoise
+celery
+channels

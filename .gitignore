@@ -1,0 +1,68 @@
+# ════════════════════════════════════════════
+# AES MARKET — .gitignore
+# ════════════════════════════════════════════
+
+# ── Environnement ─────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ── Python ────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+env/
+.venv/
+ENV/
+
+# ── Django ────────────────────────────────
+backend/staticfiles/
+backend/media/
+backend/logs/*.log
+!backend/logs/.gitkeep
+*.sqlite3
+db.sqlite3
+
+# ── Node.js / Frontend ────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/build/
+
+# ── Tests & Coverage ──────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+coverage.xml
+*.cover
+
+# ── Éditeurs ──────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────
+docker-compose.override.yml
+
+# ── Sécurité ──────────────────────────────
+*.pem
+*.key
+*.cert
+*.p12
+
+# ── Divers ────────────────────────────────
+*.bak
+*.tmp
+.cache/
