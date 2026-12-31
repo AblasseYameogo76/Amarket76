@@ -5,7 +5,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerUIView, SpectacularRedocView
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
 from apps.core.health_views import health_check, ping
 
 API_V1 = 'api/v1/'
@@ -20,7 +20,7 @@ urlpatterns = [
 
     # ── Documentation API ─────────────────────
     path(f'{API_V1}schema/', SpectacularAPIView.as_view(), name='schema'),
-    path(f'{API_V1}docs/', SpectacularSwaggerUIView.as_view(url_name='schema'), name='swagger-ui'),
+    path(f'{API_V1}docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
     path(f'{API_V1}redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
 
     # ── Auth ──────────────────────────────────
