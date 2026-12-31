@@ -32,6 +32,7 @@ DJANGO_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sites',
     'django.contrib.gis',  # géospatial
+    'rest_framework.authtoken',
 ]
 
 THIRD_PARTY_APPS = [
