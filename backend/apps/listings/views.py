@@ -19,9 +19,7 @@ from .serializers import (
 from .filters import ListingFilter
 from .validators import validate_listing_images_count
 from apps.core.pagination import StandardResultsSetPagination
-from apps.core.permissions import IsOwnerOrReadOnly
-from apps.users.permissions import IsVerifiedAndActive
-
+from apps.core.pagination import StandardResultsSetPagination, IsOwnerOrReadOnly
 logger = logging.getLogger('apps.listings')
 
 
