@@ -412,7 +412,6 @@ AES_SETTINGS = {
 # ─────────────────────────────────────────────
 MIDDLEWARE += [
     'apps.core.middleware.SecurityHeadersMiddleware',
-    'apps.core.middleware.IPBlockMiddleware',
     'apps.core.middleware.RequestLoggingMiddleware',
 ]
 
