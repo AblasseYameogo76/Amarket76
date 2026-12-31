@@ -17,13 +17,13 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from rest_framework_simplejwt.tokens import RefreshToken
 from drf_spectacular.utils import extend_schema, OpenApiResponse
 
-from .serializers import (
+from apps.users.serializers import (
     RegisterSerializer, UserSerializer, ChangePasswordSerializer,
     RequestPasswordResetSerializer, ResetPasswordSerializer, VerifyEmailSerializer,
     CustomTokenObtainPairSerializer,
 )
-from .models import UserVerification
-from .tasks import send_verification_email, send_password_reset_email
+from apps.users.models import UserVerification
+from apps.users.tasks import send_verification_email, send_password_reset_email
 
 User = get_user_model()
 logger = logging.getLogger('apps.users')
@@ -37,8 +37,6 @@ class LoginThrottle(AnonRateThrottle):
 class RegisterThrottle(AnonRateThrottle):
     rate = '5/hour'
     scope = 'register'
-
-
 # ─────────────────────────────────────────────
 # Connexion / JWT
 # ─────────────────────────────────────────────
